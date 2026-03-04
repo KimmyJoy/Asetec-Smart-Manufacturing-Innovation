@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>스마트 제조혁신을 위한 생산물류자동화 기술세미나</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --surface: #111722;
+      --border: #1e2d40;
+      --accent: #00c8ff;
+      --accent2: #0066cc;
+      --gold: #f0b429;
+      --text: #e8edf5;
+      --muted: #6b7d94;
+      --card-bg: #131c28;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glowing orb */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(0,102,204,0.18) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,200,255,0.08);
+      border: 1px solid rgba(0,200,255,0.25);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    .year-tag {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4.5vw, 38px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+    .divider span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      align-items: stretch;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      animation: fadeUp 0.6s ease both;
+      cursor: pointer;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.3s; }
+    .card:nth-child(2) { animation-delay: 0.45s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,200,255,0.12), 0 0 0 1px rgba(0,200,255,0.1);
+    }
+
+    .card-accent {
+      width: 4px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent2) 100%);
+    }
+
+    .card:nth-child(2) .card-accent {
+      background: linear-gradient(180deg, #00e5b4 0%, #00a882 100%);
+    }
+    .card:nth-child(3) .card-accent {
+      background: linear-gradient(180deg, var(--gold) 0%, #d97706 100%);
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      gap: 20px;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .card-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: var(--border);
+      line-height: 1;
+      min-width: 36px;
+      transition: color 0.25s;
+    }
+    .card:hover .card-num { color: rgba(0,200,255,0.2); }
+
+    .card-info {}
+
+    .card-company {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .card:nth-child(2) .card-company { color: #00e5b4; }
+    .card:nth-child(3) .card-company { color: var(--gold); }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 300;
+    }
+
+    .card-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .card:hover .card-arrow {
+      background: rgba(0,200,255,0.1);
+      border-color: var(--accent);
+    }
+    .card-arrow svg {
+      width: 16px; height: 16px;
+      stroke: var(--muted);
+      transition: stroke 0.25s, transform 0.25s;
+    }
+    .card:hover .card-arrow svg {
+      stroke: var(--accent);
+      transform: translateX(2px);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      animation: fadeUp 0.8s 0.8s ease both;
+    }
+
+    .footer-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-line::before, .footer-line::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .card-body { padding: 18px 20px; }
+      .card-num { font-size: 28px; }
+      .card-title { font-size: 15px; }
+      .card-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <div class="badge">SFAW 2026 · Session Materials</div>
+      <span class="year-tag">Smart Factory & Automation Week</span>
+      <h1>스마트 제조혁신을 위한<br/><em>생산물류자동화</em> 기술세미나</h1>
+      <p class="subtitle">발표 자료를 선택하여 열람하세요</p>
+    </header>
+
+    <div class="divider">
+      <span>발표 자료 목록</span>
+    </div>
+
+    <div class="cards">
+
+      <a class="card" href="SFAW 2026_AutoStore.pdf" target="_blank">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="card-num">01</div>
+            <div class="card-info">
+              <div class="card-company">AutoStore</div>
+              <div class="card-title">제조업 물류 자동화를 위한 오토스토어 시스템</div>
+              <div class="card-meta">발표 자료 PDF · SFAW 2026</div>
+            </div>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="SFAW 2026_ADVANTECH.pdf" target="_blank">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="card-num">02</div>
+            <div class="card-info">
+              <div class="card-company">ADVANTECH</div>
+              <div class="card-title">물류창고/제조혁신을 위한 스마트 물류 플랫폼</div>
+              <div class="card-meta">발표 자료 PDF · SFAW 2026</div>
+            </div>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="SFAW 2026_ASETEC.pdf" target="_blank">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="card-num">03</div>
+            <div class="card-info">
+              <div class="card-company">ASETEC</div>
+              <div class="card-title">스마트제조, 로봇을 이용한 최적의 물류자동화 구축</div>
+              <div class="card-meta">발표 자료 PDF · SFAW 2026</div>
+            </div>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <footer class="footer">
+      <div class="footer-line">SFAW 2026 · Smart Factory & Automation Week</div>
+    </footer>
+
+  </div>
+</body>
+</html>
